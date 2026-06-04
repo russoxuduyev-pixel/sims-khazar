@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SIMS — Xəzər Universiteti</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',sans-serif;background:#f0f4f8}
+  input:focus{outline:2px solid #003580;outline-offset:1px}
+  ::-webkit-scrollbar{height:6px;width:6px}
+  ::-webkit-scrollbar-track{background:#f0f0f0}
+  ::-webkit-scrollbar-thumb{background:#aaa;border-radius:3px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState } = React;
+
+const OWNER_ID = "B.03.211.25.027";
+const OWNER_PASS = "khazar2025";
+
+const defaultCourses = [
+  {
+    id:1, kod:"AZLL 110", ad:"Azərbaycan dilində işgüzar və akademik kommunikasiya",
+    qrup:"E", kredit:"3,0",
+    scores:[
+      {val:"10,0",label:"Praktik tapşırıq % 10"},
+      {val:"5,0",label:"Davamiyyət % 5"},
+      {val:"5,0",label:"Aktivlik % 5"},
+      {val:"5,0",label:"Quiz2 % 5"},
+      {val:"3,0",label:"Quiz 1 % 5"},
+    ],
+    araliq:"14,0", final:"", orta:""
+  },
+  {
+    id:2, kod:"AZC 201", ad:"Azərbaycan mədəniyyəti (Bəstəkarlıq tarixi)",
+    qrup:"K", kredit:"3,0", scores:[], araliq:"", final:"", orta:""
+  },
+  {
+    id:3, kod:"ENGL 102H", ad:"İngilis dilinin əsasları -2",
+    qrup:"B", kredit:"4,0",
+    scores:[
+      {val:"6,0",label:"Speaking % 8"},
+      {val:"7,0",label:"Activity/Partic... % 10"},
+      {val:"4,0",label:"Grammar Quiz % 5"},
+      {val:"3,5",label:"Writing Portfolio % 5"},
+      {val:"6,0",label:"Extensive Readin... % 7"},
+    ],
+    araliq:"23,5", final:"", orta:""
+  },
+  {
+    id:4, kod:"MED 315", ad:"Mülki müdafiə və ilkin tibbi biliklərin əsasları",
+    qrup:"C", kredit:"3,0", scores:[], araliq:"15,0", final:"", orta:""
+  },
+  {
+    id:5, kod:"PSIR 151", ad:"Siyasi fikir tarixi - 1",
+    qrup:"C", kredit:"3,0",
+    scores:[
+      {val:"2,5",label:"Quiz % 5"},
+      {val:"4,0",label:"Aktivlik % 10"},
+      {val:"8,0",label:"Qrup işi % 10"},
+      {val:"5,0",label:"Davamiyyət % 5"},
+      {val:"0,5",label:"Midterm % 30"},
+    ],
+    araliq:"", final:"", orta:""
+  },
+];
+
+function LoginPage({onLogin, onGuest, error}){
+  const [user,setUser]=useState("");
+  const [pass,setPass]=useState("");
+  return (
+    <div style={{minHeight:"100vh",background:"linear-gradient(135deg,#0a1628 0%,#0d2144 50%,#0a1628 100%)",display:"flex",alignItems:"center",justifyContent:"center",position:"relative",overflow:"hidden"}}>
+      <div style={{position:"absolute",inset:0,backgroundImage:"radial-gradient(circle at 20% 50%,rgba(0,100,200,0.15) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(100,0,200,0.1) 0%,transparent 40%)"}}/>
+      <div style={{position:"absolute",top:20,left:"50%",transform:"translateX(-50%)",color:"white",textAlign:"center",opacity:0.8}}>
+        <div style={{fontSize:13,letterSpacing:2,textTransform:"uppercase"}}>Xəzər Universiteti</div>
+      </div>
+      <div style={{background:"rgba(255,255,255,0.97)",borderRadius:20,padding:"40px 36px",width:340,boxShadow:"0 30px 80px rgba(0,0,0,0.5)",position:"relative",zIndex:1}}>
+        <div style={{textAlign:"center",marginBottom:28}}>
+          <div style={{width:60,height:60,borderRadius:"50%",background:"linear-gradient(135deg,#003580,#0066cc)",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 12px",fontSize:22,color:"white",fontWeight:"bold"}}>X</div>
+          <div style={{fontSize:20,fontWeight:700,color:"#0a1628"}}>SIMS</div>
+          <div style={{fontSize:12,color:"#666",marginTop:2}}>Student Information Management System</div>
+        </div>
+        <div style={{marginBottom:14}}>
+          <div style={{background:"#f5f5f5",borderRadius:12,padding:"12px 16px",display:"flex",alignItems:"center",gap:10}}>
+            <span style={{color:"#999",fontSize:16}}>👤</span>
+            <input value={user} onChange={e=>setUser(e.target.value)} placeholder="İstifadəçi adı"
+              style={{border:"none",background:"transparent",outline:"none",flex:1,fontSize:14,color:"#333"}}/>
+          </div>
+        </div>
+        <div style={{marginBottom:10}}>
+          <div style={{background:"#f5f5f5",borderRadius:12,padding:"12px 16px",display:"flex",alignItems:"center",gap:10}}>
+            <span style={{color:"#999",fontSize:16}}>🔒</span>
+            <input type="password" value={pass} onChange={e=>setPass(e.target.value)} placeholder="Şifrə"
+              onKeyDown={e=>e.key==="Enter"&&onLogin(user,pass)}
+              style={{border:"none",background:"transparent",outline:"none",flex:1,fontSize:14,color:"#333"}}/>
+          </div>
+        </div>
+        {error&&<div style={{color:"#cc3300",fontSize:13,textAlign:"center",marginBottom:8}}>{error}</div>}
+        <button onClick={()=>onLogin(user,pass)}
+          style={{width:"100%",padding:"13px",background:"#1a1a2e",color:"white",border:"none",borderRadius:12,fontSize:15,fontWeight:600,cursor:"pointer",marginTop:6}}>
+          Daxil ol
+        </button>
+        <button onClick={onGuest}
+          style={{width:"100%",padding:"10px",background:"transparent",color:"#555",border:"1px solid #ccc",borderRadius:12,fontSize:13,cursor:"pointer",marginTop:10}}>
+          Yalnız bax (giriş etmədən)
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function ScoreCells({scores}){
+  const cols=[0,1,2,3,4];
+  if(!scores||scores.length===0){
+    return cols.map(i=>(
+      <td key={i} style={{border:"1px solid #ccc",background:"#e8e8e8",minWidth:70}}/>
+    ));
+  }
+  return cols.map(i=>(
+    <td key={i} style={{border:"1px solid #ccc",padding:"6px 8px",fontSize:11,textAlign:"center",background:"#fff",verticalAlign:"top",minWidth:70}}>
+      {scores[i]?(<><div style={{fontWeight:700,fontSize:13}}>{scores[i].val}</div><div style={{color:"#555",fontSize:10,marginTop:2}}>{scores[i].label}</div></>):null}
+    </td>
+  ));
+}
+
+function EditModal({course,onSave,onClose}){
+  const [data,setData]=useState(JSON.parse(JSON.stringify(course)));
+  const upScore=(i,field,val)=>{
+    const s=[...data.scores];
+    if(!s[i])s[i]={label:"",val:""};
+    s[i]={...s[i],[field]:val};
+    setData({...data,scores:s});
+  };
+  const fieldStyle={width:"100%",padding:"8px 10px",border:"1px solid #ddd",borderRadius:8,fontSize:14,boxSizing:"border-box"};
+  return(
+    <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.55)",display:"flex",alignItems:"center",justifyContent:"center",zIndex:1000}}>
+      <div style={{background:"white",borderRadius:16,padding:28,width:540,maxHeight:"90vh",overflowY:"auto",boxShadow:"0 20px 60px rgba(0,0,0,0.3)"}}>
+        <h3 style={{margin:"0 0 20px",color:"#0a1628"}}>✏️ Dərsi Redaktə Et</h3>
+        {[["Dərs kodu","kod"],["Dərs adı","ad"],["Qrup","qrup"],["Kredit","kredit"],["Aralıq","araliq"],["Final","final"],["Orta","orta"]].map(([label,key])=>(
+          <div key={key} style={{marginBottom:12}}>
+            <label style={{fontSize:12,color:"#666",display:"block",marginBottom:4}}>{label}</label>
+            <input value={data[key]} onChange={e=>setData({...data,[key]:e.target.value})} style={fieldStyle}/>
+          </div>
+        ))}
+        <div style={{marginTop:16,marginBottom:10,fontWeight:600,fontSize:13,color:"#333"}}>Qiymət sütunları (5→1):</div>
+        {[0,1,2,3,4].map(i=>(
+          <div key={i} style={{display:"flex",gap:8,marginBottom:8}}>
+            <input placeholder={`Dəyər (${5-i})`} value={data.scores[i]?.val||""} onChange={e=>upScore(i,"val",e.target.value)}
+              style={{flex:1,padding:"7px 10px",border:"1px solid #ddd",borderRadius:8,fontSize:13}}/>
+            <input placeholder="Etiket (məs. Quiz % 5)" value={data.scores[i]?.label||""} onChange={e=>upScore(i,"label",e.target.value)}
+              style={{flex:2,padding:"7px 10px",border:"1px solid #ddd",borderRadius:8,fontSize:13}}/>
+          </div>
+        ))}
+        <div style={{display:"flex",gap:10,marginTop:20,justifyContent:"flex-end"}}>
+          <button onClick={onClose} style={{padding:"9px 20px",borderRadius:8,border:"1px solid #ccc",background:"#fff",cursor:"pointer",fontSize:14}}>Ləğv et</button>
+          <button onClick={()=>onSave(data)} style={{padding:"9px 20px",borderRadius:8,border:"none",background:"#003580",color:"white",cursor:"pointer",fontSize:14,fontWeight:600}}>Saxla</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Dashboard({isOwner, onLogout, courses, setCourses}){
+  const [editing,setEditing]=useState(null);
+  const [semester,setSemester]=useState("yaz");
+
+  const addCourse=()=>{
+    const newId=Math.max(...courses.map(c=>c.id))+1;
+    setCourses([...courses,{id:newId,kod:"YENİ 101",ad:"Yeni dərs",qrup:"A",kredit:"3,0",scores:[],araliq:"",final:"",orta:""}]);
+  };
+  const deleteCourse=(id)=>{if(window.confirm("Silmək istəyirsiniz?"))setCourses(courses.filter(c=>c.id!==id));};
+  const saveCourse=(updated)=>{setCourses(courses.map(c=>c.id===updated.id?updated:c));setEditing(null);};
+
+  return(
+    <div style={{minHeight:"100vh",background:"#f0f4f8"}}>
+      {/* Top bar */}
+      <div style={{background:"#0a1628",color:"white",padding:"10px 20px",display:"flex",alignItems:"center",justifyContent:"space-between",position:"sticky",top:0,zIndex:100}}>
+        <div style={{display:"flex",alignItems:"center",gap:14}}>
+          <div style={{width:36,height:36,borderRadius:"50%",background:"linear-gradient(135deg,#cc0000,#ff4400)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,fontWeight:"bold"}}>X</div>
+          <span style={{fontSize:14,fontWeight:600,letterSpacing:1}}>SIMS — Xəzər Universiteti</span>
+        </div>
+        <div style={{display:"flex",alignItems:"center",gap:12}}>
+          {isOwner&&<span style={{background:"#1a4a8a",padding:"4px 10px",borderRadius:12,fontSize:11,color:"#7ab8ff"}}>✏️ Redaktə rejimi</span>}
+          <button onClick={onLogout} style={{background:"transparent",border:"1px solid rgba(255,255,255,0.3)",color:"white",padding:"5px 14px",borderRadius:8,cursor:"pointer",fontSize:12}}>Çıxış</button>
+        </div>
+      </div>
+
+      <div style={{display:"flex"}}>
+        {/* Sidebar */}
+        <div style={{width:64,background:"#0d2144",minHeight:"calc(100vh - 56px)",display:"flex",flexDirection:"column",alignItems:"center",paddingTop:20,gap:20,flexShrink:0}}>
+          <div style={{color:"white",fontSize:10,textAlign:"center",cursor:"pointer",opacity:0.8}}>
+            <div style={{fontSize:22}}>🎓</div>
+            <div style={{marginTop:4}}>OBIS</div>
+          </div>
+        </div>
+
+        {/* Main */}
+        <div style={{flex:1,padding:"20px 24px",minWidth:0}}>
+          <div style={{marginBottom:16}}>
+            <button style={{background:"#7c3aed",color:"white",border:"none",padding:"10px 24px",borderRadius:8,fontWeight:700,fontSize:14,cursor:"pointer",letterSpacing:1}}>TƏDBİR</button>
+          </div>
+
+          <div style={{background:"white",borderRadius:12,boxShadow:"0 2px 12px rgba(0,0,0,0.08)",overflow:"hidden"}}>
+            {/* Header */}
+            <div style={{background:"#b8c8d8",padding:"12px 20px",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
+              <div style={{fontWeight:700,fontSize:16,color:"#1a3050"}}>↕ Semestralıq Ballar</div>
+              <span style={{color:"#446",fontSize:18,cursor:"pointer"}}>?</span>
+            </div>
+
+            {/* Semester bar */}
+            <div style={{padding:"14px 20px",background:"#f8f9fa",borderBottom:"1px solid #e0e0e0",display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}>
+              <span style={{fontSize:13,color:"#555"}}>Tədris ili və semestr</span>
+              {["2025","2026"].map(y=>(
+                <button key={y} style={{padding:"5px 14px",borderRadius:6,border:"1px solid #ccc",background:"white",fontSize:13,cursor:"pointer"}}>{y}</button>
+              ))}
+              {[["payiz","Payız"],["yaz","Yaz"],["mini_yaz","Mini Yaz"],["yay","Yay"]].map(([val,label])=>(
+                <label key={val} style={{display:"flex",alignItems:"center",gap:5,fontSize:13,cursor:"pointer"}}>
+                  <input type="radio" name="sem" checked={semester===val} onChange={()=>setSemester(val)}/>
+                  {label}
+                </label>
+              ))}
+              <button style={{background:"#1a1a2e",color:"white",border:"none",padding:"8px 20px",borderRadius:8,cursor:"pointer",fontSize:13,fontWeight:600,marginLeft:"auto",display:"flex",alignItems:"center",gap:6}}>
+                🔍 Sorğula
+              </button>
+            </div>
+
+            {/* Table */}
+            <div style={{overflowX:"auto"}}>
+              <table style={{width:"100%",borderCollapse:"collapse",fontSize:13}}>
+                <thead>
+                  <tr style={{background:"#e8edf2"}}>
+                    <th style={{border:"1px solid #ccc",padding:"10px 8px",textAlign:"left",minWidth:90}}>Dərs kodu</th>
+                    <th style={{border:"1px solid #ccc",padding:"10px 8px",textAlign:"left",minWidth:200}}>Dərs adı</th>
+                    <th style={{border:"1px solid #ccc",padding:"10px 8px",minWidth:50}}>Qrup</th>
+                    <th style={{border:"1px solid #ccc",padding:"10px 8px",minWidth:60}}>Kredit</th>
+                    {[5,4,3,2,1].map(n=><th key={n} style={{border:"1px solid #ccc",padding:"10px 8px",minWidth:70}}>{n}</th>)}
+                    <th style={{border:"1px solid #ccc",padding:"10px 8px",minWidth:80}}>Aralıq</th>
+                    <th style={{border:"1px solid #ccc",padding:"10px 8px",minWidth:60}}>Final</th>
+                    <th style={{border:"1px solid #ccc",padding:"10px 8px",minWidth:60}}>Orta</th>
+                    {isOwner&&<th style={{border:"1px solid #ccc",padding:"10px 8px",minWidth:90}}>Əməliyyat</th>}
+                  </tr>
+                </thead>
+                <tbody>
+                  {courses.map((c,idx)=>(
+                    <tr key={c.id} style={{background:idx%2===0?"#fff":"#fafbfc"}}>
+                      <td style={{border:"1px solid #ccc",padding:"8px",fontWeight:600,color:"#1a3050"}}>{c.kod}</td>
+                      <td style={{border:"1px solid #ccc",padding:"8px"}}>{c.ad}</td>
+                      <td style={{border:"1px solid #ccc",padding:"8px",textAlign:"center"}}>{c.qrup}</td>
+                      <td style={{border:"1px solid #ccc",padding:"8px",textAlign:"center"}}>{c.kredit}</td>
+                      <ScoreCells scores={c.scores}/>
+                      <td style={{border:"1px solid #ccc",padding:"8px",textAlign:"center"}}>
+                        {c.araliq?<><div style={{fontWeight:700}}>{c.araliq}</div><div style={{fontSize:10,color:"#666"}}>Aralıq % 30</div></>:null}
+                      </td>
+                      <td style={{border:"1px solid #ccc",padding:"8px",textAlign:"center",color:"#999"}}>{c.final||"–"}</td>
+                      <td style={{border:"1px solid #ccc",padding:"8px",textAlign:"center",color:"#999"}}>{c.orta||"–"}</td>
+                      {isOwner&&(
+                        <td style={{border:"1px solid #ccc",padding:"8px",textAlign:"center"}}>
+                          <button onClick={()=>setEditing(c)} style={{background:"#003580",color:"white",border:"none",padding:"4px 10px",borderRadius:6,cursor:"pointer",fontSize:11,marginRight:4}}>✏️</button>
+                          <button onClick={()=>deleteCourse(c.id)} style={{background:"#cc0000",color:"white",border:"none",padding:"4px 10px",borderRadius:6,cursor:"pointer",fontSize:11}}>🗑</button>
+                        </td>
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {isOwner&&(
+              <div style={{padding:16,borderTop:"1px solid #e0e0e0"}}>
+                <button onClick={addCourse} style={{background:"#003580",color:"white",border:"none",padding:"9px 20px",borderRadius:8,cursor:"pointer",fontSize:13,fontWeight:600}}>+ Yeni dərs əlavə et</button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+      {editing&&<EditModal course={editing} onSave={saveCourse} onClose={()=>setEditing(null)}/>}
+    </div>
+  );
+}
+
+function App(){
+  const [page,setPage]=useState("login");
+  const [isOwner,setIsOwner]=useState(false);
+  const [error,setError]=useState("");
+  const [courses,setCourses]=useState(defaultCourses);
+
+  const handleLogin=(user,pass)=>{
+    if(user===OWNER_ID&&pass===OWNER_PASS){setIsOwner(true);setPage("dash");setError("");}
+    else{setError("Yanlış istifadəçi adı və ya şifrə");}
+  };
+  const handleGuest=()=>{setIsOwner(false);setPage("dash");};
+  const handleLogout=()=>{setPage("login");setIsOwner(false);setError("");};
+
+  if(page==="login") return <LoginPage onLogin={handleLogin} onGuest={handleGuest} error={error}/>;
+  return <Dashboard isOwner={isOwner} onLogout={handleLogout} courses={courses} setCourses={setCourses}/>;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
